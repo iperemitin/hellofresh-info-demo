@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HelloFresh — Fresh ingredients, delicious recipes, delivered (mock info page)</title>
+<meta name="description" content="An illustrative informational page about HelloFresh meal-kit delivery: how it works, plans, and sustainability. Mock / demo page, not an official HelloFresh site.">
+<style>
+  :root{
+    --green:#008300; --green-dk:#006300; --green-soft:#eaf3ea;
+    --ink:#15241a; --ink2:#44584b; --muted:#7d8c82;
+    --cream:#f7f5ef; --surface:#ffffff; --line:#e3e7e1;
+    --accent:#f4a900; --maxw:1100px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--cream);color:var(--ink);
+    font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--green-dk);text-decoration:none}
+  img{max-width:100%}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  .btn{display:inline-block;background:var(--green);color:#fff;font-weight:700;
+    padding:13px 26px;border-radius:999px;border:0;cursor:pointer;font-size:16px;transition:background .15s}
+  .btn:hover{background:var(--green-dk)}
+  .btn.ghost{background:transparent;color:var(--green-dk);border:2px solid var(--green)}
+  .btn.ghost:hover{background:var(--green-soft)}
+
+  /* nav */
+  header.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;color:var(--green-dk);letter-spacing:-.01em}
+  .logo .leaf{width:26px;height:26px}
+  nav.links{display:flex;gap:26px;align-items:center}
+  nav.links a{color:var(--ink2);font-weight:600;font-size:15px}
+  nav.links a:hover{color:var(--green-dk)}
+  @media(max-width:760px){nav.links a:not(.btn){display:none}}
+
+  /* hero */
+  .hero{background:linear-gradient(160deg,#eaf3ea 0%,#f7f5ef 70%);padding:70px 0 60px}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+  .hero h1{font-size:49px;line-height:1.08;margin:0 0 16px;letter-spacing:-.02em}
+  .hero p.lead{font-size:20px;color:var(--ink2);margin:0 0 26px;max-width:30em}
+  .hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;
+    padding:10px;box-shadow:0 24px 60px rgba(0,80,0,.10)}
+  .hero-card .photo{height:330px;border-radius:15px;
+    background:
+      radial-gradient(circle at 28% 30%, #ffd98a 0 12%, transparent 13%),
+      radial-gradient(circle at 70% 24%, #ff8f6b 0 9%, transparent 10%),
+      radial-gradient(circle at 46% 64%, #9bd66a 0 15%, transparent 16%),
+      radial-gradient(circle at 78% 70%, #6fae4e 0 13%, transparent 14%),
+      radial-gradient(circle at 20% 78%, #e4635a 0 10%, transparent 11%),
+      linear-gradient(135deg,#dff0d4,#f3e9cf);
+    display:flex;align-items:flex-end;padding:16px}
+  .hero-card .photo span{background:rgba(255,255,255,.85);color:var(--green-dk);
+    font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px}
+  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero h1{font-size:38px}}
+
+  .pill-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .pill{background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:7px 15px;font-size:14px;font-weight:600;color:var(--ink2)}
+  .pill b{color:var(--green-dk)}
+
+  section{padding:66px 0}
+  section h2{font-size:33px;letter-spacing:-.01em;margin:0 0 10px;text-align:center}
+  section .sub{text-align:center;color:var(--ink2);max-width:40em;margin:0 auto 42px;font-size:18px}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px 22px;text-align:center}
+  .step .n{width:46px;height:46px;border-radius:50%;background:var(--green-soft);color:var(--green-dk);
+    font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+  .step h3{margin:0 0 6px;font-size:19px}
+  .step p{margin:0;color:var(--ink2);font-size:15.5px}
+  @media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.steps{grid-template-columns:1fr}}
+
+  /* plans */
+  .plans{background:var(--green-soft)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .plan{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px 26px;position:relative}
+  .plan.feat{border:2px solid var(--green);box-shadow:0 18px 44px rgba(0,80,0,.12)}
+  .plan .ribbon{position:absolute;top:-13px;left:26px;background:var(--accent);color:#3a2a00;
+    font-weight:800;font-size:12px;padding:4px 12px;border-radius:999px}
+  .plan h3{margin:0 0 4px;font-size:22px}
+  .plan .price{font-size:34px;font-weight:800;color:var(--green-dk);margin:10px 0 2px}
+  .plan .price small{font-size:15px;color:var(--muted);font-weight:600}
+  .plan ul{list-style:none;padding:0;margin:16px 0 22px}
+  .plan li{padding:7px 0 7px 28px;position:relative;color:var(--ink2);font-size:15.5px}
+  .plan li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+  .plan .btn{width:100%;text-align:center}
+  @media(max-width:860px){.cards{grid-template-columns:1fr}}
+
+  /* brands */
+  .brands{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .brand{border-radius:18px;padding:28px;color:#fff;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end}
+  .brand h3{margin:0 0 4px;font-size:24px}
+  .brand p{margin:0;opacity:.92;font-size:15px}
+  .brand.hf{background:linear-gradient(140deg,#4ca532,#1d7a1d)}
+  .brand.cp{background:linear-gradient(140deg,#e0772f,#b8481c)}
+  .brand.fa{background:linear-gradient(140deg,#2a6df0,#1b3fa0)}
+  @media(max-width:760px){.brands{grid-template-columns:1fr}}
+
+  /* sustainability band */
+  .sustain{background:var(--ink);color:#eaf3ea}
+  .sustain h2{color:#fff}
+  .sustain .sub{color:#b9ccbd}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;text-align:center}
+  .stat .big{font-size:46px;font-weight:800;color:#8fdc6a;letter-spacing:-.02em}
+  .stat p{margin:4px 0 0;color:#b9ccbd}
+  @media(max-width:620px){.stats{grid-template-columns:1fr}}
+
+  /* faq */
+  details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 20px;margin-bottom:12px}
+  details summary{cursor:pointer;font-weight:700;padding:16px 0;list-style:none;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+  details summary::-webkit-details-marker{display:none}
+  details summary:after{content:"+";color:var(--green);font-size:24px;font-weight:700}
+  details[open] summary:after{content:"–"}
+  details p{margin:0 0 18px;color:var(--ink2)}
+
+  /* final cta */
+  .final{background:linear-gradient(160deg,#eaf3ea,#dff0d4);text-align:center}
+  .final h2{margin-bottom:8px}
+
+  footer{background:#0f1a12;color:#9fb2a3;padding:46px 0;font-size:14.5px}
+  footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+  footer h4{color:#fff;font-size:15px;margin:0 0 12px}
+  footer a{color:#cfe0d2;display:block;padding:4px 0}
+  .disclaimer{border-top:1px solid #23362a;margin-top:30px;padding-top:20px;color:#7d9284;font-size:13px}
+  @media(max-width:760px){footer .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="logo">
+      <svg class="leaf" viewBox="0 0 24 24" fill="none"><path d="M4 20C4 11 11 4 20 4c0 9-7 16-16 16z" fill="#008300"/><path d="M4 20C7 14 12 9 18 7" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+      HelloFresh
+    </div>
+    <nav class="links">
+      <a href="#how">How it works</a>
+      <a href="#plans">Plans</a>
+      <a href="#brands">Our brands</a>
+      <a href="#sustainability">Sustainability</a>
+      <a href="#faq">FAQ</a>
+      <a href="#get-started" class="btn">Get started</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Fresh ingredients &amp; delicious recipes, delivered to your door.</h1>
+      <p class="lead">Skip the grocery run. We send pre-portioned ingredients and easy step-by-step recipes so you can cook something great in about 30 minutes.</p>
+      <div class="cta">
+        <a href="#plans" class="btn">See the plans</a>
+        <a href="#how" class="btn ghost">How it works</a>
+      </div>
+      <div class="pill-row">
+        <span class="pill">🥗 <b>40+</b> recipes weekly</span>
+        <span class="pill">⏱️ Ready in <b>~30 min</b></span>
+        <span class="pill">🚚 Flexible &amp; skippable</span>
+        <span class="pill">🌱 Carbon-offset shipping</span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="photo"><span>🍅 This week's box — illustrative</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How HelloFresh works</h2>
+    <p class="sub">Four simple steps between you and a home-cooked dinner — no planning, no waste, no stress.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Choose your plan</h3><p>Pick the number of recipes and servings that fit your household.</p></div>
+      <div class="step"><div class="n">2</div><h3>Pick your recipes</h3><p>Browse 40+ chef-designed recipes each week and swap any you like.</p></div>
+      <div class="step"><div class="n">3</div><h3>We deliver</h3><p>Fresh, pre-portioned ingredients arrive chilled and recyclable-packed.</p></div>
+      <div class="step"><div class="n">4</div><h3>Cook &amp; enjoy</h3><p>Follow the step-by-step card and plate up in about 30 minutes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="plans" class="plans">
+  <div class="wrap">
+    <h2>Plans for every kitchen</h2>
+    <p class="sub">Flexible boxes you can pause, skip, or cancel any time. Prices below are illustrative examples only.</p>
+    <div class="cards">
+      <div class="plan">
+        <h3>For Two</h3>
+        <div class="price">$9.99 <small>/ serving</small></div>
+        <ul><li>3–4 recipes per week</li><li>2 servings each</li><li>Skip any week</li><li>Free flexible delivery</li></ul>
+        <a href="#get-started" class="btn ghost">Choose For Two</a>
+      </div>
+      <div class="plan feat">
+        <span class="ribbon">MOST POPULAR</span>
+        <h3>Family</h3>
+        <div class="price">$8.49 <small>/ serving</small></div>
+        <ul><li>3–5 recipes per week</li><li>4 servings each</li><li>Kid-friendly options</li><li>Best value per serving</li></ul>
+        <a href="#get-started" class="btn">Choose Family</a>
+      </div>
+      <div class="plan">
+        <h3>Veggie</h3>
+        <div class="price">$9.49 <small>/ serving</small></div>
+        <ul><li>Vegetarian recipes</li><li>2 or 4 servings</li><li>Seasonal produce</li><li>Swap recipes freely</li></ul>
+        <a href="#get-started" class="btn ghost">Choose Veggie</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="brands">
+  <div class="wrap">
+    <h2>One group, three ways to eat</h2>
+    <p class="sub">HelloFresh Group brings together complementary brands for different tastes and routines.</p>
+    <div class="brands">
+      <div class="brand hf"><h3>HelloFresh</h3><p>The classic meal kit — fresh ingredients and guided recipes for weeknight cooking.</p></div>
+      <div class="brand cp"><h3>Chefs Plate</h3><p>Quick, affordable meal kits designed to get dinner done fast.</p></div>
+      <div class="brand fa"><h3>Factor</h3><p>Fresh, chef-prepared meals that are ready to heat and eat — zero cooking.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="sustainability" class="sustain">
+  <div class="wrap">
+    <h2>Good for you, lighter on the planet</h2>
+    <p class="sub">Pre-portioned ingredients mean less food waste than a typical grocery shop. (Figures below are illustrative.)</p>
+    <div class="stats">
+      <div class="stat"><div class="big">~25%</div><p>less food waste vs. grocery shopping</p></div>
+      <div class="stat"><div class="big">100%</div><p>carbon-offset deliveries</p></div>
+      <div class="stat"><div class="big">90%+</div><p>recyclable or recycled packaging</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap" style="max-width:760px">
+    <h2>Frequently asked questions</h2>
+    <p class="sub">The quick answers. (This is a demo page — details are illustrative.)</p>
+    <details open><summary>Can I skip a week or cancel?</summary><p>Yes. Plans are fully flexible — skip, pause, or cancel any time before your weekly cutoff, with no penalty.</p></details>
+    <details><summary>How fresh are the ingredients?</summary><p>Ingredients are pre-portioned and shipped chilled in an insulated box so they arrive fresh and ready to cook.</p></details>
+    <details><summary>What if I have dietary preferences?</summary><p>You can filter for vegetarian, calorie-smart, quick, and family-friendly recipes, and swap any recipe you don't like.</p></details>
+    <details><summary>Where do you deliver?</summary><p>Delivery areas vary by region. During checkout you'll confirm whether your postal/zip code is served.</p></details>
+    <details><summary>Is the packaging recyclable?</summary><p>Most packaging is recyclable or made from recycled material, with guidance included in every box.</p></details>
+  </div>
+</section>
+
+<section id="get-started" class="final">
+  <div class="wrap">
+    <h2>Ready to get cooking?</h2>
+    <p class="sub">Join millions who've swapped the grocery run for dinner made easy.</p>
+    <a href="#plans" class="btn">Get started</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="logo" style="color:#fff;margin-bottom:10px">
+        <svg class="leaf" viewBox="0 0 24 24" fill="none"><path d="M4 20C4 11 11 4 20 4c0 9-7 16-16 16z" fill="#8fdc6a"/></svg>
+        HelloFresh
+      </div>
+      <p style="max-width:28em">Fresh ingredients and delicious recipes, delivered weekly. Cook more, waste less, stress never.</p>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <a href="#brands">Our brands</a>
+      <a href="#sustainability">Sustainability</a>
+      <a href="#how">How it works</a>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <a href="#faq">FAQ</a>
+      <a href="#plans">Plans &amp; pricing</a>
+      <a href="#get-started">Get started</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="disclaimer">⚠️ This is a <strong>mock / demo informational page</strong> created for illustration only. It is not an official HelloFresh website, and all prices, statistics, and claims shown are fictional examples. "HelloFresh", "Chefs Plate", and "Factor" are referenced for demonstration purposes.</p>
+  </div>
+</footer>
+
+</body>
+</html>
